@@ -5,14 +5,11 @@ services:
       context: ../repos/ai-uc-rpa-guidance-fe
     ports:
       - '3000:3000'
-    links:
-      - "floci:floci"
-      - 'redis:redis'
     depends_on:
       floci:
         condition: service_healthy
       redis:
-        condition: service_started
+        condition: service_healthy
     env_file:
       - "../.env"
     volumes:

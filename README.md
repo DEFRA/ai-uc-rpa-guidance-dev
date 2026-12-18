@@ -18,12 +18,13 @@ Local development support for running / developing RPA guidance use case PoC loc
 | [ai-uc-rpa-guidance-ui](https://github.com/DEFRA/ai-uc-rpa-guidance-fe) | Frontend | JavaScript |
 | [ai-uc-rpa-guidance-runtime](https://github.com/DEFRA/ai-uc-rpa-guidance) | Backend/Runtime | Python |
 | [ai-uc-rpa-guidance-evals-runtime](https://github.com/DEFRA/ai-uc-rpa-guidance-evals-runtime) | Evaluations runtime | Python |
+| [ai-uc-rpa-guidance-evals-fe](https://github.com/DEFRA/ai-uc-rpa-guidance-evals-fe) | Evaluations frontend | JavaScript |
 
 ## Local Development
 
 You will need to clone this repository and sync the environment before running the scripts.
 
-By default, service repositories are cloned into the parent directory of `ai-uc-rpa-guidance`. Therefore, we recommend creating a directory specifically for the RPA Guidance project and cloning all repositories into it.
+Service repositories are cloned into the `repos/` directory of this repository (it is git-ignored).
 
 ```bash
 git clone https://github.com/DEFRA/ai-uc-rpa-guidance-dev
@@ -43,7 +44,7 @@ To clone the repositories, run the following command:
 uv run task clone
 ```
 
-Your cloned repositories will be located in the `ai-uc-rpa-guidance` directory created in the previous step.
+Your cloned repositories will be located in the `repos/` directory.
 
 ### Environment Configuration
 This repository uses a `.env` file for environment variable configuration. This must be created for the Docker Compose project to start.
@@ -95,7 +96,19 @@ The services can still be started individually directly from their respective re
 
 ## Network
 
-All services run on a shared Docker network named `ai-uc-rpa-guidance` to enable inter-service communication.
+All services run on a shared Docker network named `ai-uc-rpa-guidance` to enable inter-service communication. The CDP Uploader and its proxy run on a separate `cdpuploader` network, which Floci and Redis also join. Services reach each other by service name (for example `http://floci:4566`).
+
+## Images and dependency updates
+
+Third-party images in Compose files (`compose.yaml` and `dependencies/*.compose.yaml`) are pinned as `image:tag@sha256:<digest>`, per the AICE Docker style guide. Find the digest of a new tag with:
+
+```bash
+docker buildx imagetools inspect <image>:<tag>
+```
+
+Keep `compose` in the name of any new Compose file that declares an `image:`, otherwise Dependabot will not find it.
+
+Dependabot (`.github/dependabot.yml`) raises one grouped pull request a week for Compose images and one for uv packages, and waits 7 days after a release before proposing it. `pyproject.toml` sets `exclude-newer = "1 week"` so `uv lock --upgrade` follows the same rule.
 
 ## Script Documentation
 
@@ -103,7 +116,7 @@ This project contains a number of scripts to streamline local microservice devel
 
 ### Clone
 
-Clones the repositories for each microservice into the parent directory.
+Clones the repositories for each microservice into the `repos/` directory.
 
 ```bash
 uv run task clone

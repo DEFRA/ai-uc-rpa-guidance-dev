@@ -5,9 +5,6 @@ services:
       context: ../repos/ai-uc-rpa-guidance-evals-fe
     ports:
       - '3001:3001'
-    links:
-      - "floci:floci"
-      - 'redis:redis'
     healthcheck:
       test: ["CMD", "curl", "-f", "http://localhost:3001/health"]
       interval: 30s
@@ -17,7 +14,7 @@ services:
       floci:
         condition: service_healthy
       redis:
-        condition: service_started
+        condition: service_healthy
     env_file:
       - "../.env"
     volumes:

@@ -4,15 +4,12 @@ services:
       target: development
       context: ../repos/ai-uc-rpa-guidance-evals-runtime
     ports:
-      - 8285:8285
-    links:
-      - "floci:floci"
-      - "mongodb:mongodb"
+      - '8285:8285'
     depends_on:
       floci:
         condition: service_healthy
       mongodb:
-        condition: service_started
+        condition: service_healthy
       ai-uc-rpa-guidance:
         condition: service_started
     env_file:
