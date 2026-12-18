@@ -1,6 +1,6 @@
 services:
   proxy:
-    image: nginxproxy/nginx-proxy@sha256:6a0068e5169364d3859b35037fd879324648082d8348da43e51b7abd86fdd5b1
+    image: nginxproxy/nginx-proxy:1.11.9@sha256:16a25b066fa4ddf21f35f9190046c34a8f37f2c445d2a3802d2e5c19ff794b9b
     ports:
       - '7300:80'
     environment:
@@ -13,14 +13,15 @@ services:
       - cdpuploader
 
   cdp-uploader:
-    image: defradigital/cdp-uploader@sha256:eb1627b60690ec24d41a17ed82e80c28d009aaaeb19dc179c6a3887da7e6a5bd
+    image: defradigital/cdp-uploader:1.32.0@sha256:c074850b04b2ac36d09de63aa0924e8f2af4c93ee70e90ed0ebf124682a3abe6
+    # Published for linux/amd64 only; runs under emulation on Apple silicon.
+    platform: linux/amd64
     ports:
       - '7337:7337'
-    links:
-      - 'floci:floci'
-      - 'redis:redis'
     depends_on:
       floci:
+        condition: service_healthy
+      redis:
         condition: service_healthy
     environment:
       AWS_REGION: eu-west-2
