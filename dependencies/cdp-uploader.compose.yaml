@@ -13,7 +13,7 @@ services:
       - cdpuploader
 
   cdp-uploader:
-    image: defradigital/cdp-uploader:1.32.0@sha256:c074850b04b2ac36d09de63aa0924e8f2af4c93ee70e90ed0ebf124682a3abe6
+    image: defradigital/cdp-uploader:1.33.0@sha256:00e2f53396275e27fd842358ffcaffafd3383591000e74e3d3546f2b7acba839
     # Published for linux/amd64 only; runs under emulation on Apple silicon.
     platform: linux/amd64
     ports:
