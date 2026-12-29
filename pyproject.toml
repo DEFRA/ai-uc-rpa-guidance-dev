@@ -5,7 +5,7 @@ description = "Repository to support local development of AI UC Content Swarm mi
 readme = "README.md"
 requires-python = ">=3.13"
 dependencies = [
-    "ruff==0.17.7",
+    "ruff==0.17.8",
     "taskipy==1.14.1",
 ]
 
